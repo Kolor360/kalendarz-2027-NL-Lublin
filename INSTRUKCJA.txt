@@ -1,0 +1,58 @@
+KALENDARZ 2027 – NATURALNA LIPSKA
+Instalowalna aplikacja (PWA) + link do otwarcia w przeglądarce
+
+ZAWARTOŚĆ PACZKI
+  index.html            – cały kalendarz (zdjęcia, logo, animacje)
+  manifest.webmanifest  – opis aplikacji (nazwa, ikony, tryb pełnoekranowy)
+  sw.js                 – działanie offline i automatyczne aktualizacje
+  icons/                – ikona aplikacji (listek z logo na złotym tle)
+
+KROK 1. WGRAJ PACZKĘ NA SERWER (WYMAGANE HTTPS)
+Aplikacja musi leżeć pod adresem zaczynającym się od https://
+Najprostsze sposoby (wszystkie darmowe):
+
+  A) Własna strona/hosting (np. domena naturalnalipska):
+     wgraj całą zawartość tego folderu do podfolderu, np. /kalendarz2027/
+     -> adres: https://twojadomena.pl/kalendarz2027/
+
+  B) Netlify Drop: wejdź na app.netlify.com/drop i przeciągnij folder
+     z tymi plikami. Dostaniesz gotowy adres https://...netlify.app
+
+  C) GitHub Pages lub Cloudflare Pages – jeśli masz tam konto.
+
+UWAGA: pliki muszą być w jednym folderze, w układzie jak w paczce
+(icons/ w środku). Nie zmieniaj nazw plików.
+
+KROK 2. WYŚLIJ ZNAJOMYM LINK
+Wystarczy wysłać adres z kroku 1 (SMS, WhatsApp, Messenger, mail,
+albo kod QR na tylnej okładce/ulotce). Link otwiera kalendarz
+bezpośrednio w przeglądarce – bez żadnej instalacji.
+
+KROK 3. INSTALACJA NA TELEFONIE (TO JEST „APKA”)
+iPhone / iPad (Safari!):
+  1. Otwórz link w przeglądarce Safari
+     (nie w oknie podglądu komunikatora – wybierz „Otwórz w Safari”)
+  2. Dotknij przycisku Udostępnij (kwadrat ze strzałką w górę)
+  3. Wybierz „Do ekranu początkowego” i potwierdź „Dodaj”
+Android (Chrome):
+  1. Otwórz link w Chrome
+  2. Menu ⋮ -> „Zainstaluj aplikację” (albo „Dodaj do ekranu głównego”)
+  3. Potwierdź. Ikona pojawi się wśród aplikacji.
+Po instalacji kalendarz otwiera się pełnoekranowo, jak zwykła aplikacja,
+i działa także bez internetu (po pierwszym otwarciu z internetem).
+
+AKTUALIZACJE
+Gdy podmienisz plik index.html na serwerze, telefony pobiorą nowszą wersję
+przy najbliższym otwarciu z internetem. Jeśli zmieniasz też inne pliki
+(ikony, manifest), zmień w sw.js numer w nazwie
+  const CACHE="nl-kalendarz-2027-v1"   ->   "...-v2"
+
+UWAGI
+- Czcionki (Cormorant Garamond, Jost) pobierają się z Google Fonts przy
+  pierwszym otwarciu i zapisują w pamięci telefonu. Bez nich kalendarz
+  nadal działa, ale z czcionką zastępczą.
+- Tę wersję można też otworzyć lokalnie z podglądu daty:
+  dopisz #podglad na końcu adresu (symuluje 15 marca 2027).
+- Wersja do sklepów App Store / Google Play wymaga osobnego opakowania
+  aplikacji i kont deweloperskich (Apple ok. 99 USD rocznie,
+  Google jednorazowo ok. 25 USD).
